@@ -11,10 +11,12 @@ on:
     - cron: "0 0 * * *"
   workflow_dispatch:
 
+# These jobs run on the owner's computer; the `if` keeps pull requests from forks away from it.
 jobs:
   hacs:
     name: HACS Action
-    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ${{ fromJSON('["self-hosted","Linux","wsl"]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,7 +28,8 @@ jobs:
 
   hassfest:
     name: Hassfest
-    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ${{ fromJSON('["self-hosted","Linux","wsl"]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
